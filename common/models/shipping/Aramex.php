@@ -943,9 +943,6 @@ class Aramex
                 'error'      => $error
             );
         }
-        echo "<pre>";
-print_r($total_res);
-        die();
         return $method_data;
     }
 
