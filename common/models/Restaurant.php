@@ -4383,7 +4383,8 @@ class Restaurant extends ActiveRecord
             return parent::beforeDelete();
         } catch (Exception $e) {
             $transaction->rollBack();
-            die($e->getMessage());
+            Yii::error('Failed to delete restaurant ' . $this->restaurant_uuid . ': ' . $e->getMessage(), __METHOD__);
+            $this->addError('restaurant_uuid', 'Unable to delete restaurant.');
             return false;
         }
     }
