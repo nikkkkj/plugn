@@ -52,10 +52,16 @@ class TranferExcel extends Model
                 // }
             } catch (\Cloudinary\Error $err) {
                 Yii::error('Error when uploading restaurant document to Cloudinary: ' . json_encode($err));
-                die('Error when uploading restaurant document to Cloudinary: ' . json_encode($err));
+                $this->addError('excel', 'Unable to upload transfer file.');
+                return false;
             }
             
-            return basename($result['url']);
+            if (!empty($result['url'])) {
+                return basename($result['url']);
+            }
+
+            $this->addError('excel', 'Unable to upload transfer file.');
+            return false;
     }
 
 
