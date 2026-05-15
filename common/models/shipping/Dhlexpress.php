@@ -4,6 +4,7 @@ namespace common\models\shipping;
 
 use common\models\Currency;
 use common\models\shipping\util\ShippingHelper;
+use Yii;
 
 class Dhlexpress
 {
@@ -216,9 +217,9 @@ class Dhlexpress
                 print_r($xml);
                 die();
             }*/
-        echo '<h3>Response</h3>';
-        print_r($result);
-        die();
+            if (!$result) {
+                Yii::warning('DHL Express quote request returned an empty or invalid XML response.', __METHOD__);
+            }
             //echo "<PRE>";		//print_r($result);		//die();	//	die();	
             if ($result && !empty($result->GetQuoteResponse->BkgDetails->QtdShp)) {
 
