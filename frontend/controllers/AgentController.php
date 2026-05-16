@@ -66,6 +66,10 @@ class AgentController extends Controller
             ->andWhere(['agent_assignment.restaurant_uuid' => $storeUuid, 'agent_id' => Yii::$app->user->identity->agent_id])
             ->one();
 
+        if (!$agentAssignment) {
+            throw new NotFoundHttpException('The requested agent assignment does not exist.');
+        }
+
         if ($agentAssignment->load(Yii::$app->request->post()) && $model->load(Yii::$app->request->post())) {
 
             if ($agentAssignment->save() && $model->save())
