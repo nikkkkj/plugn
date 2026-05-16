@@ -479,9 +479,12 @@ class CronController extends \yii\console\Controller
                 $store->platform_fee = 0.05;
 
                 if(!$store->save(false)) {
-                    print_r($store->getErrors());
-                    Yii::error($store->getErrors());
-                    die();
+                    Yii::error([
+                        'restaurant_uuid' => $store->restaurant_uuid,
+                        'restaurant_id' => $store->restaurant_id,
+                        'errors' => $store->getErrors(),
+                    ], __METHOD__);
+                    continue;
                 }
 
                 $i++;
