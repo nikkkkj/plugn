@@ -153,7 +153,7 @@ class BusinessLocationController extends Controller
               $model->address = $address;
 
             } else {
-              Yii::error('[ ReverseGeocodeing ]' . json_encode($response) . ' lat: '. $lat . ', lng: '. $lng , __METHOD__);
+              Yii::error('[ ReverseGeocodeing ]' . json_encode($response) . ' lat: '. $model->latitude . ', lng: '. $model->longitude , __METHOD__);
             }
           }
 
@@ -352,7 +352,7 @@ class BusinessLocationController extends Controller
               $model->address = $address;
 
             } else {
-              Yii::error('[ ReverseGeocodeing ]' . json_encode($response) . ' lat: '. $lat . ', lng: '. $lng , __METHOD__);
+              Yii::error('[ ReverseGeocodeing ]' . json_encode($response) . ' lat: '. $model->latitude . ', lng: '. $model->longitude , __METHOD__);
             }
           }
 
