@@ -156,7 +156,11 @@ class BankDiscountController extends Controller
      */
      public function actionDelete($id, $storeUuid)
      {
-         $this->findModel($id, $storeUuid)->delete();
+         $model = $this->findModel($id, $storeUuid);
+
+         if (!$model->delete()) {
+             Yii::$app->session->setFlash('error', $model->errors);
+         }
 
          return $this->redirect(['index', 'storeUuid' => $storeUuid]);
      }
