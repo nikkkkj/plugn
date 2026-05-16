@@ -157,7 +157,7 @@ class QueueController extends Controller
             }
             return $this->redirect(['queue/view','id'=>$queue->queue_id]);
         } else {
-            die('invalid store');
+            throw new NotFoundHttpException('The requested store queue does not exist.');
         }
     }
     /**
