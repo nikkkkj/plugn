@@ -88,10 +88,12 @@ class Tabby extends Model
             $tt->source = $data['source'];
 
             if (!$tt->save()) {
-                TabbyTransaction::ddlog('error', 'addTransaction', null, $tt->errors);
-                echo "<pre />";
-                print_r($tt->errors);
-                die();
+                TabbyTransaction::ddlog('error', 'addTransaction', null, [
+                    'order_uuid' => $data['order_uuid'],
+                    'transaction_id' => $data['transaction_id'],
+                    'errors' => $tt->errors,
+                ]);
+                throw new \RuntimeException('Unable to save Tabby transaction.');
             }
         }
     }
@@ -131,10 +133,12 @@ class Tabby extends Model
         $tt->transaction_id = $data['transaction_id'];
 
         if (!$tt->save()) {
-            TabbyTransaction::ddlog('error', 'addTransaction', null, $tt->errors);
-            echo "<pre />";
-            print_r($tt->errors);
-            die();
+            TabbyTransaction::ddlog('error', 'updateTransaction', null, [
+                'order_uuid' => $data['order_uuid'],
+                'transaction_id' => $data['transaction_id'],
+                'errors' => $tt->errors,
+            ]);
+            throw new \RuntimeException('Unable to update Tabby transaction.');
         }
 
         //} else {
