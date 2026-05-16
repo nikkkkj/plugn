@@ -176,23 +176,32 @@ class AddressController extends BaseController
     public function actionUpdate($id)
     {
         $address = $this->findModel($id);
-        $address->area_id = Yii::$app->request->getBodyParam('area_id');
-        $address->city_id  = Yii::$app->request->getBodyParam('city_id');
-        $address->country_id  = Yii::$app->request->getBodyParam('country_id');
-        $address->unit_type  = Yii::$app->request->getBodyParam('unit_type');
-        $address->house_number  = Yii::$app->request->getBodyParam('house_number');
-        $address->floor  = Yii::$app->request->getBodyParam('floor');
-        $address->apartment  = Yii::$app->request->getBodyParam('apartment');
-        $address->building  = Yii::$app->request->getBodyParam('building');
-        $address->block  = Yii::$app->request->getBodyParam('block');
-        $address->street  = Yii::$app->request->getBodyParam('street');
-        $address->avenue  = Yii::$app->request->getBodyParam('avenue');
-        $address->office  = Yii::$app->request->getBodyParam('office');
-        $address->postalcode  = Yii::$app->request->getBodyParam('postalcode');
-        $address->address_1  = Yii::$app->request->getBodyParam('address_1');
-        $address->address_2 = Yii::$app->request->getBodyParam('address_2');
-        $address->special_directions = Yii::$app->request->getBodyParam('special_directions');
-        $address->delivery_instructions = Yii::$app->request->getBodyParam('delivery_instructions');
+        $body = Yii::$app->request->getBodyParams();
+        $fields = [
+            'area_id',
+            'city_id',
+            'country_id',
+            'unit_type',
+            'house_number',
+            'floor',
+            'apartment',
+            'building',
+            'block',
+            'street',
+            'avenue',
+            'office',
+            'postalcode',
+            'address_1',
+            'address_2',
+            'special_directions',
+            'delivery_instructions',
+        ];
+
+        foreach ($fields as $field) {
+            if (array_key_exists($field, $body)) {
+                $address->$field = $body[$field];
+            }
+        }
 
         if (!$address->city_id && $address->area) {
             $address->city_id = $address->area->city_id;
