@@ -51,8 +51,11 @@ class PasswordResetRequestForm extends Model {
             $agent->generatePasswordResetToken();
 
             if (!$agent->save()) {
-              die(var_dump($agent->errors));
-
+                Yii::error([
+                    'agent_uuid' => $agent->agent_uuid,
+                    'agent_email' => $agent->agent_email,
+                    'errors' => $agent->errors,
+                ], __METHOD__);
                 return false;
             }
         }
