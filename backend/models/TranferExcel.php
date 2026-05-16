@@ -51,8 +51,11 @@ class TranferExcel extends Model
                 //   die('enterr else');
                 // }
             } catch (\Cloudinary\Error $err) {
-                Yii::error('Error when uploading restaurant document to Cloudinary: ' . json_encode($err));
-                die('Error when uploading restaurant document to Cloudinary: ' . json_encode($err));
+                Yii::error([
+                    'message' => $err->getMessage(),
+                    'file' => $fileUrl,
+                ], __METHOD__);
+                return false;
             }
             
             return basename($result['url']);
