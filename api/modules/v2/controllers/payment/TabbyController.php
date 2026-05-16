@@ -12,6 +12,7 @@ use common\models\Tabby;
 use common\models\TabbyTransaction;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
+use yii\web\ServerErrorHttpException;
 
 class TabbyController extends BaseController
 {
@@ -395,16 +396,15 @@ class TabbyController extends BaseController
                         $tt->source         = 'webhook';
 
                         if (!$tt->save()) {
-                            Yii::error($tt->errors);
                             Yii::error([
                                 "order_uuid" => $order_uuid,
                                 "transaction_id" => $transaction_id,
                                 "body"           => json_encode($transaction),
                                 "status"         => $status,
                                 "source"         => 'webhook',
+                                "errors"         => $tt->errors,
                             ]);
-                            print_r($tt->errors);
-                            die();
+                            throw new ServerErrorHttpException('Unable to save Tabby transaction.');
                         }
 
                         //$this->clear_customer_session($order['customer_id'], $sid->sid);
