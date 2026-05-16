@@ -142,7 +142,9 @@ class DeliveryZoneController extends Controller
         $model = $this->findModel($deliveryZoneId, $storeUuid);
 
         $model->delivery_zone_tax = null;
-        $model->save();
+        if (!$model->save()) {
+            Yii::$app->session->setFlash('error', $model->errors);
+        }
 
         $this->redirect(['index', 'storeUuid' => $storeUuid, 'businessLocationId' => $model->business_location_id]);
 
