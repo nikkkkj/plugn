@@ -695,18 +695,19 @@ class CronController extends \yii\console\Controller
 
             if (!$queue->save()) {
 
-                //Yii::error('[Netlify > While Creating new site]' . json_encode($queue->getErrors()), __METHOD__);
+                $errors = $queue->getErrors();
 
                 $queue->queue_status = Queue::QUEUE_STATUS_FAILED;
-                $queue->queue_response = print_r($queue->getErrors(), true);
+                $queue->queue_response = print_r($errors, true);
                 $queue->save(false);
 
-                $this->stdout("issue while creating build ! \n", Console::FG_RED, Console::BOLD);
+                Yii::error([
+                    'queue_uuid' => $queue->queue_uuid,
+                    'restaurant_uuid' => $queue->restaurant_uuid,
+                    'errors' => $errors,
+                ], __METHOD__);
 
-                echo "<pre>";
-                print_r($queue->getErrors());
-                exit;
-
+                $this->stderr("issue while creating build ! \n", Console::FG_RED, Console::BOLD);
                 return false;
             }
 
