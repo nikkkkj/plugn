@@ -205,6 +205,11 @@ class StripeController extends BaseController
 
         $payment = $order->getPayments()->orderBy('payment_created_at DESC')->one();
 
+        if (!$payment) {
+            Yii::error('Stripe callback received without a local payment record for order #' . $order->order_uuid);
+            return false;
+        }
+
         //
 
         $stripeSecretKey = Setting::getConfig($order->restaurant_uuid, "Stripe", 'payment_stripe_secret_key');
@@ -275,11 +280,12 @@ class StripeController extends BaseController
     public function actionCallback()
     {
         $payment = $this->updateOrder();
+        $order = $payment ?: $this->findOrder(Yii::$app->request->get('order_uuid'));
 
         if ($payment) {
             $url = $payment->restaurant->restaurant_domain . '/payment-success/' . $payment->order_uuid . '/' . $payment->payment_uuid;
         } else {
-            $url = $payment->restaurant->restaurant_domain . '/payment-failed/' . $payment->order_uuid;
+            $url = $order->restaurant->restaurant_domain . '/payment-failed/' . $order->order_uuid;
         }
 
         return Yii::$app->getResponse()->redirect($url)->send(301);
