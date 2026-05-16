@@ -140,7 +140,9 @@ class BankDiscountController extends Controller
           $model->bank_discount_status = $model->bank_discount_status == BankDiscount::BANK_DISCOUNT_STATUS_ACTIVE ?
               BankDiscount::BANK_DISCOUNT_STATUS_EXPIRED  : BankDiscount::BANK_DISCOUNT_STATUS_ACTIVE;
 
-          $model->save();
+          if (!$model->save()) {
+              Yii::$app->session->setFlash('error', $model->errors);
+          }
 
           return $this->redirect(['index', 'storeUuid' => $storeUuid]);
 
