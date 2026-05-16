@@ -218,9 +218,13 @@ class RestaurantInvoice extends \yii\db\ActiveRecord
                           $domainSubscription->to = $domainSubscriptionPayment->to;
 
                           if (!$domainSubscription->save()) {
-                                Yii::error(print_r($domainSubscription->errors, true));
-                              print_r($domainSubscription->errors);
-                              die();
+                              Yii::error([
+                                  'invoice_uuid' => $this->invoice_uuid,
+                                  'domain_subscription_uuid' => $item->domain_subscription_uuid,
+                                  'store_domain_subscription_payment_uuid' => $item->store_domain_subscription_payment_uuid,
+                                  'errors' => $domainSubscription->errors,
+                              ], __METHOD__);
+                              continue;
                           }
 
                           Yii::$app->eventManager->track('Invoice Paid for Domain', [
