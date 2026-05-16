@@ -37,6 +37,10 @@ class CampaignController extends BaseController
             'utm_uuid' => $id
         ])->one();
 
+        if (!$model) {
+            throw new NotFoundHttpException('The requested campaign does not exist.');
+        }
+
         $model->no_of_clicks = $model->no_of_clicks + 1;
 
         if(!$model->save()) {
