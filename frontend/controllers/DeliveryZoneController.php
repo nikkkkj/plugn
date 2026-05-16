@@ -58,9 +58,10 @@ class DeliveryZoneController extends Controller
      */
     public function actionRenderCitiesChecboxList($storeUuid, $countryId)
     {
+        $selectedAreas = [];
 
         if (Yii::$app->request->isPost) {
-            $selectedAreas = Yii::$app->request->post('selectedAreas');
+            $selectedAreas = Yii::$app->request->post('selectedAreas', []);
         }
 
         $cities = City::find()->where(['city.country_id' => $countryId])->all();
