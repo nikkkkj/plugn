@@ -11,6 +11,7 @@ use yii\helpers\Url;
 use yii\rest\Controller;
 use yii\web\Cookie;
 use yii\web\NotFoundHttpException;
+use yii\web\ServerErrorHttpException;
 use api\modules\v2\controllers\BaseController;
 
 class StripeController extends BaseController
@@ -91,6 +92,9 @@ class StripeController extends BaseController
             ]);
 
             $paymentMethod = PaymentMethod::findOne(['payment_method_code' => PaymentMethod::CODE_STRIPE]);
+            if (!$paymentMethod) {
+                throw new ServerErrorHttpException('Stripe payment method is not configured.');
+            }
 
             $order->payment_method_id = $paymentMethod->payment_method_id;
             $order->payment_method_name = $paymentMethod->payment_method_name;
@@ -165,6 +169,9 @@ class StripeController extends BaseController
         ]);
 
         $paymentMethod = PaymentMethod::findOne(['payment_method_code' => PaymentMethod::CODE_STRIPE]);
+        if (!$paymentMethod) {
+            throw new ServerErrorHttpException('Stripe payment method is not configured.');
+        }
 
         $order->payment_method_id = $paymentMethod->payment_method_id;
         $order->payment_method_name = $paymentMethod->payment_method_name;
