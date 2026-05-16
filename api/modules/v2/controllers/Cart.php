@@ -40,7 +40,11 @@ class Cart extends BaseController
         $item->cart_uuid = $cart->cart_uuid;
         $item->item_uuid = Yii::$app->request->post('item_uuid');
         $item->item_variant_uuid = Yii::$app->request->post('item_variant_uuid');
-        $item->qty = Yii::$app->request->post('qty', 1);
+        $qty = Yii::$app->request->post('qty', 1);
+        if (!$this->isValidQuantity($qty)) {
+            return ['status' => 'error', 'message' => 'Invalid item quantity'];
+        }
+        $item->qty = (int) $qty;
         $item->itemOptions = Yii::$app->request->post('itemOptions', []);
         //$item->key = Yii::$app->request->post('key', $item->item_uuid . '-' . $item->item_variant_uuid);
 
@@ -62,6 +66,9 @@ class Cart extends BaseController
     public function actionUpdate($id) {
 
         $qty = Yii::$app->request->getBodyParam('qty', 1);
+        if (!$this->isValidQuantity($qty, true)) {
+            return ['operation' => 'error', 'message' => 'Invalid item quantity'];
+        }
 
         $cart = $this->findModel();
 
@@ -86,6 +93,17 @@ class Cart extends BaseController
         }
 
         return ['operation' => 'success', 'message' => 'Item updated'];
+    }
+
+    private function isValidQuantity($qty, $allowZero = false): bool
+    {
+        if (!is_numeric($qty)) {
+            return false;
+        }
+
+        $qty = (int) $qty;
+
+        return $allowZero ? $qty >= 0 : $qty > 0;
     }
 
     /**
