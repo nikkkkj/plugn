@@ -8,6 +8,7 @@ use frontend\models\BankDiscountSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\helpers\Json;
 
 /**
  * BankDiscountController implements the CRUD actions for BankDiscount model.
@@ -82,8 +83,14 @@ class BankDiscountController extends Controller
 
           if ($model->load(Yii::$app->request->post())) {
 
-            if( $model->duration && $model->duration != null )
-              list($model->valid_from, $model->valid_until) = explode(' - ', $model->duration);
+            if ($model->duration && !$this->applyDurationRange($model)) {
+              Yii::$app->session->setFlash('error', Yii::t('app', 'Invalid discount duration.'));
+              Yii::warning('Invalid bank discount duration: ' . Json::encode($model->duration), __METHOD__);
+              return $this->render('create', [
+                  'model' => $model,
+                  'storeUuid' => $storeUuid
+              ]);
+            }
 
               if($model->save())
                 return $this->redirect(['index',  'storeUuid' => $storeUuid]);
@@ -112,8 +119,14 @@ class BankDiscountController extends Controller
 
         if ($model->load(Yii::$app->request->post())) {
 
-          if($model->duration)
-              list($model->valid_from, $model->valid_until) = explode(' - ', $model->duration);
+          if ($model->duration && !$this->applyDurationRange($model)) {
+              Yii::$app->session->setFlash('error', Yii::t('app', 'Invalid discount duration.'));
+              Yii::warning('Invalid bank discount duration: ' . Json::encode($model->duration), __METHOD__);
+
+              return $this->render('update', [
+                  'model' => $model,
+              ]);
+          }
 
           if($model->save())
             return $this->redirect(['index','storeUuid' => $storeUuid]);
@@ -182,5 +195,18 @@ class BankDiscountController extends Controller
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+    private function applyDurationRange(BankDiscount $model): bool
+    {
+        $duration = explode(' - ', $model->duration);
+
+        if (count($duration) !== 2 || !$duration[0] || !$duration[1]) {
+            return false;
+        }
+
+        [$model->valid_from, $model->valid_until] = $duration;
+
+        return true;
     }
 }
