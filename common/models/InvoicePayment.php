@@ -251,7 +251,13 @@ class InvoicePayment extends \yii\db\ActiveRecord
         $payment->received_callback = 1;
 
         if (!$payment->save()) {// && $payment->payment_current_status == 'CAPTURED'
-            Yii::error($payment->errors); print_r($payment->errors); die();
+            Yii::error([
+                'payment_uuid' => $payment->payment_uuid,
+                'invoice_uuid' => $payment->invoice_uuid,
+                'charge_id' => $charge_id,
+                'errors' => $payment->errors,
+            ], __METHOD__);
+            return $payment;
             //self::onPaymentCaptured($payment);
         }
 
