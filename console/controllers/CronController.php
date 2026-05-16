@@ -566,17 +566,23 @@ class CronController extends \yii\console\Controller
                 $subscription->subscription_status = Subscription::STATUS_INACTIVE;
 
                 if(!$subscription->save()) {
-                    print_r($subscription->getErrors());
-                    Yii::error($subscription->getErrors());
-                    die();
+                    Yii::error([
+                        'subscription_uuid' => $subscription->subscription_uuid,
+                        'restaurant_uuid' => $subscription->restaurant_uuid,
+                        'errors' => $subscription->getErrors(),
+                    ], __METHOD__);
+                    continue;
                 }
 
                 //restore platform fee
                 $subscription->restaurant->platform_fee = 0.05;
                 if(!$subscription->restaurant->save(false)) {
-                    print_r($subscription->restaurant->getErrors());
-                    Yii::error($subscription->restaurant->getErrors());
-                    die();
+                    Yii::error([
+                        'subscription_uuid' => $subscription->subscription_uuid,
+                        'restaurant_uuid' => $subscription->restaurant_uuid,
+                        'errors' => $subscription->restaurant->getErrors(),
+                    ], __METHOD__);
+                    continue;
                 }
 
                 //}
