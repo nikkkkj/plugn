@@ -112,7 +112,9 @@ class OptionController extends Controller {
         $model = $this->findModel($id, $storeUuid);
         $item_uuid = $model->item_uuid;
 
-        $model->delete();
+        if (!$model->delete()) {
+            Yii::$app->session->setFlash('error', $model->errors);
+        }
 
         return $this->redirect(['item/view', 'id' => $item_uuid,'storeUuid' => $storeUuid]);
         
