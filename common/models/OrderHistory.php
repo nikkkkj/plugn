@@ -128,12 +128,16 @@ class OrderHistory extends \yii\db\ActiveRecord
             ->andWhere(['order_uuid' => $order_uuid])
             ->one();
 
+        if (!$order) {
+            Yii::error('Order not found while adding order history: ' . $order_uuid);
+            throw new \yii\base\Exception('Order not found while adding order history.');
+        }
+
         $order->scenario = "updateStatus";
         $order->order_status = $status;
         if (!$order->save()) {
             Yii::error($order->errors);
-            print_r($order->errors);
-            die();
+            throw new \yii\base\Exception('Unable to update order status while adding order history.');
         }
 
         $model = new OrderHistory();
@@ -142,8 +146,7 @@ class OrderHistory extends \yii\db\ActiveRecord
         $model->comment = $note;
         if (!$model->save()) {
             Yii::error($model->errors);
-            print_r($model->errors);
-            die();
+            throw new \yii\base\Exception('Unable to save order history.');
         }
     }
 
