@@ -299,20 +299,11 @@ class Ups
             $xmloutput = !empty($result) ? simplexml_load_string(utf8_encode($result)) : "";
 
             if ($this->config->get('shipping_hitups_auto_rate_error') == '1') {
-                echo '<h3>Package ' . $exe . '</h3><br><h4>Request</h4>';
-                // if(isset($xmloutput->Response->Error) && $xmloutput->Response->Error->ErrorSeverity = 'Hard'){
-                // 	print_r("UPS: ");
-                // 	print_r((string)$xmloutput->Response->Error->ErrorDescription);
-                // }
-                echo htmlspecialchars($xml);
-                echo "<br><pre><h4>Response</h4><br>";
-                print_r($xmloutput);
-                if (count($custom_settings) == $exe) {
-                    die();
-                } else {
-                    $exe++;
-                    continue;
-                }
+                \Yii::info([
+                    'package' => $exe,
+                    'request' => $xml,
+                    'response' => $xmloutput,
+                ], __METHOD__);
             }
 
             if (!empty($xmloutput) && isset($xmloutput->RatedShipment) && !empty($xmloutput->RatedShipment)) {
