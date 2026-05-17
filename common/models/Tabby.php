@@ -89,9 +89,7 @@ class Tabby extends Model
 
             if (!$tt->save()) {
                 TabbyTransaction::ddlog('error', 'addTransaction', null, $tt->errors);
-                echo "<pre />";
-                print_r($tt->errors);
-                die();
+                throw new \yii\base\Exception('Unable to persist Tabby transaction.');
             }
         }
     }
@@ -132,9 +130,7 @@ class Tabby extends Model
 
         if (!$tt->save()) {
             TabbyTransaction::ddlog('error', 'addTransaction', null, $tt->errors);
-            echo "<pre />";
-            print_r($tt->errors);
-            die();
+            throw new \yii\base\Exception('Unable to update Tabby transaction.');
         }
 
         //} else {
