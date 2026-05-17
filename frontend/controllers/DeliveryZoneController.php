@@ -512,10 +512,10 @@ class DeliveryZoneController extends Controller
 
         $transaction = Yii::$app->db->beginTransaction();
         $model = $this->findModel($delivery_zone_id, $store_uuid);
-        $businessLocationId = $model->business_location_id;
-
         if(!$model)
           throw new NotFoundHttpException('The requested record does not exist.');
+
+        $businessLocationId = $model->business_location_id;
 
         AreaDeliveryZone::deleteAll(['delivery_zone_id'=> $delivery_zone_id, 'restaurant_uuid' => $store_uuid]);
 
