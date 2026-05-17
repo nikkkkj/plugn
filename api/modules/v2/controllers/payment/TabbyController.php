@@ -403,8 +403,7 @@ class TabbyController extends BaseController
                                 "status"         => $status,
                                 "source"         => 'webhook',
                             ]);
-                            print_r($tt->errors);
-                            die();
+                            throw new \yii\web\ServerErrorHttpException('Unable to persist Tabby webhook transaction.');
                         }
 
                         //$this->clear_customer_session($order['customer_id'], $sid->sid);
