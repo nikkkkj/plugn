@@ -107,11 +107,10 @@ class CanadaPost {
             $result = $xml;
             if($this->config->get('shipping_hitshipo_cpost_front_end_logs') == true)
             {
-                echo "<pre>";
-                print_r(htmlspecialchars($xml_request));
-                print_r($result);
-                // print_r($xml);
-                die();
+                \Yii::info([
+                    'request' => $xml_request,
+                    'response' => $result,
+                ], __METHOD__);
             }
 
             if ($result && !empty($result->{'price-quote'})) {
