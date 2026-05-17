@@ -4383,7 +4383,7 @@ class Restaurant extends ActiveRecord
             return parent::beforeDelete();
         } catch (Exception $e) {
             $transaction->rollBack();
-            die($e->getMessage());
+            Yii::error($e->getMessage(), __METHOD__);
             return false;
         }
     }
